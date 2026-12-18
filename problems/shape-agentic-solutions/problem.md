@@ -1,6 +1,7 @@
 ---
 title: Shape a solution to a problem with agents
 status: open
+order: 3
 proposed_by: gkourogiorgas
 ---
 

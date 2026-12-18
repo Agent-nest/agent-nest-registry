@@ -1,6 +1,7 @@
 ---
 title: Come up with a solution given a problem
 status: open
+order: 2
 proposed_by: gkourogiorgas
 ---
 
