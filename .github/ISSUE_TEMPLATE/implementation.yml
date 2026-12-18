@@ -1,0 +1,27 @@
+name: Connect an implementation
+description: List your implementation of an Agent-nest agent version on its page
+labels: [implementation]
+body:
+  - type: input
+    id: agent
+    attributes: {label: Agent and version, description: "As name@version, e.g. solution-designer@0.1.0"}
+    validations: {required: true}
+  - type: input
+    id: repo
+    attributes: {label: Repository URL, description: Public repository containing agent-nest.yaml at its root}
+    validations: {required: true}
+  - type: input
+    id: tag
+    attributes: {label: Tag, description: "The release tag to list, e.g. v0.1.0"}
+    validations: {required: true}
+  - type: input
+    id: framework
+    attributes: {label: Framework, description: "e.g. langgraph, adk, crewai"}
+    validations: {required: true}
+  - type: checkboxes
+    id: contract
+    attributes:
+      label: Contract
+      options:
+        - label: It follows the Agent-nest implementation contract v1 (models as parameters, /healthz, agent card, /invoke, tests, Dockerfile)
+          required: true
