@@ -6,14 +6,14 @@ The catalog behind [Agent-nest](https://github.com/Agent-nest/agent-nest): real 
 problems/<problem>/problem.md
 problems/<problem>/solutions/<solution>/solution.md
 problems/<problem>/solutions/<solution>/agentic-solution.yaml
-agents/<agent>/agent.md                         plain-English description
+agents/<agent>/versions/<semver>/agent.md       plain-English description this version was built from
 agents/<agent>/versions/<semver>/nest.yaml       Agent-nest layer (models, tests, runtime)
 agents/<agent>/versions/<semver>/agentspec.yaml  Open Agent Spec core
 agents/<agent>/versions/<semver>/implementations/<framework>/
 deployments/<deployment>.yaml
 ```
 
-Version folders are immutable once tagged (`<agent>/v<semver>`).
+Each version folder pairs a plain-English description with the spec generated from it, and is immutable once tagged (`<agent>/v<semver>`).
 
 ## Contributing
 

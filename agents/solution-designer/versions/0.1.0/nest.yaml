@@ -4,7 +4,7 @@ metadata:
   name: solution-designer
   version: 0.1.0
   derived_from: null
-  source: ../../agent.md
+  source: ./agent.md
   changelog: Initial version.
 spec:
   agentspec: ./agentspec.yaml
