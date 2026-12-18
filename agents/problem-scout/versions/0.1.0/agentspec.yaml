@@ -8,9 +8,11 @@ inputs:
 - description: Optional topic or domain to focus the scan on
   title: focus
   type: string
+  default: ''
 - description: ISO date; only consider items published after it
   title: since
   type: string
+  default: ''
 outputs:
 - description: Markdown list of problem proposals, each with title, who has it, evidence
     links and frequency

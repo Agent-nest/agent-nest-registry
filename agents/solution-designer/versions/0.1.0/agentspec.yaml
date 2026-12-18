@@ -11,6 +11,7 @@ inputs:
 - description: Optional constraints such as budget, privacy or team size
   title: constraints
   type: string
+  default: ''
 outputs:
 - description: Markdown with 1-3 solutions, each with approach, who it serves, trade-offs,
     and how success is measured
