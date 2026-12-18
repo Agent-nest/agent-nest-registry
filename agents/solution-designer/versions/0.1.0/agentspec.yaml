@@ -1,5 +1,5 @@
 component_type: Agent
-id: 1c71cd02-32b8-4fd3-a79e-30cecfd48676
+id: f9c667e9-ec6f-4f86-99ab-76c6871b76e4
 name: solution-designer
 description: Given a problem in plain English, proposes one or more plain-English
   solutions with trade-offs.
@@ -18,7 +18,7 @@ outputs:
   type: string
 llm_config:
   component_type: LlmConfig
-  id: dc55eac1-17e6-46c0-8be3-cb554506c88c
+  id: f19025ce-7d33-4174-9d02-fe91cee998b5
   name: planner-llm
   description: null
   metadata:
@@ -45,7 +45,7 @@ system_prompt: 'You are the solution designer for Agent-nest.
   sources for any claim about existing tools.'
 tools:
 - component_type: ServerTool
-  id: 30c7dc9d-13b2-4b50-8dff-a2ec886a2012
+  id: adedecf9-ce67-48a1-a94a-6b6742fdd531
   name: search_hacker_news
   description: Search Hacker News for existing approaches.
   metadata: {}
@@ -82,7 +82,7 @@ tools:
     type: array
   requires_confirmation: false
 - component_type: ServerTool
-  id: 8dc83d6d-8064-4eb4-8d70-85e8a112fe95
+  id: c70682e5-3571-4c6c-827e-fb99306c4f36
   name: search_github_issues
   description: Search GitHub for existing tools and their open issues.
   metadata: {}

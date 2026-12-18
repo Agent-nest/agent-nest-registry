@@ -19,9 +19,17 @@ models:
     test:   {planner: {provider: "<provider>", model: "<model>"}}
     eval:   {planner: {provider: "<provider>", model: "<model>"}}
     deploy: {planner: {provider: "<provider>", model: "<model>"}}
+tools:
+  # Web search is a parameter like the model: any MCP server exposing
+  # web_search_exa / web_fetch_exa compatible tools. Default: Exa.
+  - mcp: https://mcp.exa.ai/mcp
+  - builtin: search_hacker_news      # hn.algolia.com/api, no key
+  - builtin: search_github_issues    # api.github.com/search/issues
+  - builtin: search_stack_exchange   # api.stackexchange.com
 runtime:
   interface: a2a
-  secrets: []
+  secrets: [WEB_SEARCH_API_KEY, GITHUB_TOKEN, STACK_EXCHANGE_KEY]
+  schedule: weekly
 tests:
   - input: {focus: developer tooling, since: "2026-11-01"}
     expect:

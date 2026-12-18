@@ -1,5 +1,5 @@
 component_type: Agent
-id: 846bde6f-45be-4f32-8db9-0967dba5fd39
+id: 9d234778-14e0-4b8f-b2a8-1a1e740eac19
 name: agentic-architect
 description: 'Turns a plain-English solution into an agentic solution: the agents,
   their topology, and a draft spec for each agent.'
@@ -20,7 +20,7 @@ outputs:
   type: string
 llm_config:
   component_type: LlmConfig
-  id: 6205e580-8de1-485a-bf1f-27e5455adf0e
+  id: 7994387d-785e-44c3-8527-5164e36a6dc2
   name: planner-llm
   description: null
   metadata:
@@ -51,7 +51,7 @@ system_prompt: 'You are the agentic architect for Agent-nest.
   Validate the YAML before returning it.'
 tools:
 - component_type: ServerTool
-  id: df69d356-3459-4a79-a4a1-f879d03744db
+  id: 600f9f03-3e71-4756-bb11-39ba4e141c59
   name: search_registry_agents
   description: Find existing registry agents that could be reused.
   metadata: {}
@@ -68,7 +68,7 @@ tools:
     type: array
   requires_confirmation: false
 - component_type: ServerTool
-  id: 8ef9d806-c3ea-47c6-8a8d-1597f0c655c0
+  id: 79dbc959-6b8e-49c7-b138-4ecd2bd7cf36
   name: validate_agentic_solution
   description: Validate agentic-solution YAML against the Agent-nest schema.
   metadata: {}
