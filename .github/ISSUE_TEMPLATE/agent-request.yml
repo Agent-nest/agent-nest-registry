@@ -1,0 +1,18 @@
+name: Agent request
+description: Ask for an agent and describe how it should behave
+labels: [agent-request]
+body:
+  - type: input
+    id: problem
+    attributes: {label: Which problem does it solve?, description: A registry problem, or describe a new one}
+    validations: {required: true}
+  - type: textarea
+    id: behaviour
+    attributes: {label: Suggested behaviour, description: What it takes in, what it does, what it returns, and what it must never do}
+    validations: {required: true}
+  - type: textarea
+    id: examples
+    attributes: {label: Example inputs and expected outputs}
+  - type: input
+    id: external
+    attributes: {label: Existing implementation (optional), description: Link to your own repo if you have already built it}

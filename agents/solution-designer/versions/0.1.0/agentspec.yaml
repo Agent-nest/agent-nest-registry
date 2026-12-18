@@ -1,0 +1,124 @@
+component_type: Agent
+id: 1c71cd02-32b8-4fd3-a79e-30cecfd48676
+name: solution-designer
+description: Given a problem in plain English, proposes one or more plain-English
+  solutions with trade-offs.
+metadata: {}
+inputs:
+- description: The problem statement in Markdown
+  title: problem
+  type: string
+- description: Optional constraints such as budget, privacy or team size
+  title: constraints
+  type: string
+outputs:
+- description: Markdown with 1-3 solutions, each with approach, who it serves, trade-offs,
+    and how success is measured
+  title: solutions
+  type: string
+llm_config:
+  component_type: LlmConfig
+  id: dc55eac1-17e6-46c0-8be3-cb554506c88c
+  name: planner-llm
+  description: null
+  metadata:
+    nest_role: planner
+  model_id: ${nest.models.planner}
+  provider: ${nest.providers.planner}
+  api_provider: null
+  api_type: null
+  url: null
+  api_key: null
+  default_generation_parameters: null
+  retry_policy: null
+system_prompt: 'You are the solution designer for Agent-nest.
+
+  Problem:
+
+  {{problem}}
+
+  Constraints: {{constraints}}
+
+  Research what already exists, then propose up to 3 distinct solutions in plain English.
+  Do not assume the solution must use AI or agents. For each: the approach, who it
+  serves, what it costs, its main risks, and a measurable success criterion. Cite
+  sources for any claim about existing tools.'
+tools:
+- component_type: ServerTool
+  id: 30c7dc9d-13b2-4b50-8dff-a2ec886a2012
+  name: search_hacker_news
+  description: Search Hacker News for existing approaches.
+  metadata: {}
+  inputs:
+  - description: Search terms
+    title: query
+    type: string
+  - description: Max results
+    title: limit
+    default: 20
+    type: integer
+  outputs:
+  - title: results
+    items:
+      title: item
+      properties:
+        title:
+          description: ''
+          title: title
+          type: string
+        url:
+          description: ''
+          title: url
+          type: string
+        text:
+          description: ''
+          title: text
+          type: string
+        published_at:
+          description: ''
+          title: published_at
+          type: string
+      type: object
+    type: array
+  requires_confirmation: false
+- component_type: ServerTool
+  id: 8dc83d6d-8064-4eb4-8d70-85e8a112fe95
+  name: search_github_issues
+  description: Search GitHub for existing tools and their open issues.
+  metadata: {}
+  inputs:
+  - description: Search terms
+    title: query
+    type: string
+  - description: Max results
+    title: limit
+    default: 20
+    type: integer
+  outputs:
+  - title: results
+    items:
+      title: item
+      properties:
+        title:
+          description: ''
+          title: title
+          type: string
+        url:
+          description: ''
+          title: url
+          type: string
+        text:
+          description: ''
+          title: text
+          type: string
+        published_at:
+          description: ''
+          title: published_at
+          type: string
+      type: object
+    type: array
+  requires_confirmation: false
+toolboxes: []
+human_in_the_loop: true
+transforms: []
+agentspec_version: 26.1.2

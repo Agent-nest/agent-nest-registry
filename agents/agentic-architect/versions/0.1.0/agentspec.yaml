@@ -1,0 +1,87 @@
+component_type: Agent
+id: 846bde6f-45be-4f32-8db9-0967dba5fd39
+name: agentic-architect
+description: 'Turns a plain-English solution into an agentic solution: the agents,
+  their topology, and a draft spec for each agent.'
+metadata: {}
+inputs:
+- description: The solution in Markdown
+  title: solution
+  type: string
+- description: The problem it solves, in Markdown
+  title: problem
+  type: string
+outputs:
+- description: 'YAML for agentic-solution.yaml: agents with versions and the topology'
+  title: agentic_solution
+  type: string
+- description: One plain-English agent.md per new agent
+  title: agent_descriptions
+  type: string
+llm_config:
+  component_type: LlmConfig
+  id: 6205e580-8de1-485a-bf1f-27e5455adf0e
+  name: planner-llm
+  description: null
+  metadata:
+    nest_role: planner
+  model_id: ${nest.models.planner}
+  provider: ${nest.providers.planner}
+  api_provider: null
+  api_type: null
+  url: null
+  api_key: null
+  default_generation_parameters: null
+  retry_policy: null
+system_prompt: 'You are the agentic architect for Agent-nest.
+
+  Problem:
+
+  {{problem}}
+
+  Solution:
+
+  {{solution}}
+
+  Decide which parts of the solution an agent should do, which a person should do,
+  and which plain code should do. Prefer the simplest topology that works: single
+  agent, then pipeline, then supervisor with workers, then swarm. Reuse registry agents
+  where they fit (search_registry_agents). For each new agent write a plain-English
+  description: goal, inputs, outputs, tools, model roles, and example test cases.
+  Validate the YAML before returning it.'
+tools:
+- component_type: ServerTool
+  id: df69d356-3459-4a79-a4a1-f879d03744db
+  name: search_registry_agents
+  description: Find existing registry agents that could be reused.
+  metadata: {}
+  inputs:
+  - description: ''
+    title: query
+    type: string
+  outputs:
+  - title: agents
+    items:
+      description: ''
+      title: agent_ref
+      type: string
+    type: array
+  requires_confirmation: false
+- component_type: ServerTool
+  id: 8ef9d806-c3ea-47c6-8a8d-1597f0c655c0
+  name: validate_agentic_solution
+  description: Validate agentic-solution YAML against the Agent-nest schema.
+  metadata: {}
+  inputs:
+  - description: ''
+    title: yaml
+    type: string
+  outputs:
+  - description: Empty when valid
+    title: errors
+    type: string
+  requires_confirmation: false
+toolboxes: []
+human_in_the_loop: true
+transforms: []
+agentspec_version: 26.1.2

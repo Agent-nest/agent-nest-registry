@@ -1,0 +1,10 @@
+apiVersion: agent-nest/v1
+kind: AgenticSolution
+metadata:
+  name: design-agent-topology
+  version: 0.1.0
+  problem: shape-agentic-solutions
+  solution: design-agent-topology
+topology: single
+agents:
+  - ref: agentic-architect@0.1.0

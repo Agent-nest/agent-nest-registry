@@ -1,0 +1,15 @@
+name: Problem proposal
+description: Suggest a real problem worth solving
+labels: [problem-proposal]
+body:
+  - type: input
+    id: title
+    attributes: {label: Problem in one sentence}
+    validations: {required: true}
+  - type: textarea
+    id: who
+    attributes: {label: Who has this problem, and how often?}
+    validations: {required: true}
+  - type: textarea
+    id: evidence
+    attributes: {label: Evidence, description: Links to posts, issues or papers that show the problem}

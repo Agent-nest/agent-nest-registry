@@ -1,0 +1,8 @@
+name: Feature request
+description: Suggest an improvement to Agent-nest
+labels: [feature-request]
+body:
+  - type: textarea
+    id: idea
+    attributes: {label: What would you like, and why?}
+    validations: {required: true}

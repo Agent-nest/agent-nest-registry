@@ -1,0 +1,10 @@
+apiVersion: agent-nest/v1
+kind: AgenticSolution
+metadata:
+  name: scan-public-sources
+  version: 0.1.0
+  problem: find-problems
+  solution: scan-public-sources
+topology: single
+agents:
+  - ref: problem-scout@0.1.0

@@ -1,0 +1,10 @@
+apiVersion: agent-nest/v1
+kind: AgenticSolution
+metadata:
+  name: research-and-propose
+  version: 0.1.0
+  problem: design-solutions
+  solution: research-and-propose
+topology: single
+agents:
+  - ref: solution-designer@0.1.0

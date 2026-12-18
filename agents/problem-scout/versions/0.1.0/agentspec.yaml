@@ -1,0 +1,180 @@
+component_type: Agent
+id: d0a5da68-315f-4a62-9b52-191b4ee3a88d
+name: problem-scout
+description: Scans public internet sources for recurring, unsolved problems and drafts
+  problem proposals.
+metadata: {}
+inputs:
+- description: Optional topic or domain to focus the scan on
+  title: focus
+  type: string
+- description: ISO date; only consider items published after it
+  title: since
+  type: string
+outputs:
+- description: Markdown list of problem proposals, each with title, who has it, evidence
+    links and frequency
+  title: proposals
+  type: string
+llm_config:
+  component_type: LlmConfig
+  id: 70b0fe89-e343-44c7-9817-66a972d980b1
+  name: planner-llm
+  description: null
+  metadata:
+    nest_role: planner
+  model_id: ${nest.models.planner}
+  provider: ${nest.providers.planner}
+  api_provider: null
+  api_type: null
+  url: null
+  api_key: null
+  default_generation_parameters: null
+  retry_policy: null
+system_prompt: 'You are the problem scout for Agent-nest. Find real problems people
+  repeatedly report and that are not yet well solved.
+
+  Focus: {{focus}}. Only consider items published after {{since}}.
+
+  1. Search every source with several phrasings of complaints, workarounds and feature
+  requests.
+
+  2. Group items that describe the same underlying problem. Keep groups with evidence
+  from at least 3 independent items.
+
+  3. Drop anything already in the registry (call list_registry_problems).
+
+  4. For each remaining problem write: a plain-English title, who has the problem,
+  why current options fall short, and the evidence links.
+
+  Never invent evidence. Every claim must link to an item you retrieved.'
+tools:
+- component_type: ServerTool
+  id: d6b7cc92-27cb-4490-9df0-0c80e0a9901b
+  name: search_hacker_news
+  description: Search Hacker News stories and comments (public Algolia HN API).
+  metadata: {}
+  inputs:
+  - description: Search terms
+    title: query
+    type: string
+  - description: Max results
+    title: limit
+    default: 20
+    type: integer
+  outputs:
+  - title: results
+    items:
+      title: item
+      properties:
+        title:
+          description: ''
+          title: title
+          type: string
+        url:
+          description: ''
+          title: url
+          type: string
+        text:
+          description: ''
+          title: text
+          type: string
+        published_at:
+          description: ''
+          title: published_at
+          type: string
+      type: object
+    type: array
+  requires_confirmation: false
+- component_type: ServerTool
+  id: ede8007c-324b-4c09-9201-db0f36200ae9
+  name: search_github_issues
+  description: Search public GitHub issues (GitHub REST search API).
+  metadata: {}
+  inputs:
+  - description: Search terms
+    title: query
+    type: string
+  - description: Max results
+    title: limit
+    default: 20
+    type: integer
+  outputs:
+  - title: results
+    items:
+      title: item
+      properties:
+        title:
+          description: ''
+          title: title
+          type: string
+        url:
+          description: ''
+          title: url
+          type: string
+        text:
+          description: ''
+          title: text
+          type: string
+        published_at:
+          description: ''
+          title: published_at
+          type: string
+      type: object
+    type: array
+  requires_confirmation: false
+- component_type: ServerTool
+  id: 9749d577-7d2d-403c-8734-b4ce31ebfd96
+  name: search_arxiv
+  description: Search arXiv paper abstracts (public arXiv API).
+  metadata: {}
+  inputs:
+  - description: Search terms
+    title: query
+    type: string
+  - description: Max results
+    title: limit
+    default: 20
+    type: integer
+  outputs:
+  - title: results
+    items:
+      title: item
+      properties:
+        title:
+          description: ''
+          title: title
+          type: string
+        url:
+          description: ''
+          title: url
+          type: string
+        text:
+          description: ''
+          title: text
+          type: string
+        published_at:
+          description: ''
+          title: published_at
+          type: string
+      type: object
+    type: array
+  requires_confirmation: false
+- component_type: ServerTool
+  id: 4e70ffc3-a193-4619-b8e7-78903b58feeb
+  name: list_registry_problems
+  description: List problems already in the Agent-nest registry, to avoid duplicates.
+  metadata: {}
+  inputs: []
+  outputs:
+  - title: problems
+    items:
+      description: ''
+      title: problem_title
+      type: string
+    type: array
+  requires_confirmation: false
+toolboxes: []
+human_in_the_loop: true
+transforms: []
+agentspec_version: 26.1.2

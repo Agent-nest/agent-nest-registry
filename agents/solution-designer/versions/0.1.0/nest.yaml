@@ -1,0 +1,31 @@
+apiVersion: agent-nest/v1
+kind: AgentVersion
+metadata:
+  name: solution-designer
+  version: 0.1.0
+  derived_from: null
+  source: ../../agent.md
+  changelog: Initial version.
+spec:
+  agentspec: ./agentspec.yaml
+models:
+  roles:
+    planner: {needs: [tool_use, long_context]}
+  # Profiles map each role to a provider and model per stage.
+  # Values are placeholders until George picks defaults; any value can be
+  # overridden with NEST_MODEL_<ROLE> / NEST_PROVIDER_<ROLE> env vars.
+  profiles:
+    dev:    {planner: {provider: ollama, model: "<model>"}}
+    test:   {planner: {provider: "<provider>", model: "<model>"}}
+    eval:   {planner: {provider: "<provider>", model: "<model>"}}
+    deploy: {planner: {provider: "<provider>", model: "<model>"}}
+runtime:
+  interface: a2a
+  secrets: []
+tests:
+  - input: {problem: "Support inbox gets 2,000 tickets a day and triage takes hours"}
+    expect:
+      - between 1 and 3 solutions
+      - each solution has a measurable success criterion
+observability:
+  traces: otel
